@@ -19,4 +19,4 @@ All changes to the Assessment Tracker project will be recorded here.
 * Added CHANGELOG
 
 ## VCS Merge Test 
-* Added a local change for AT2.3 Merge Testing
+* Added locally to demonstrate commiting changes before retrieving remote updates 
