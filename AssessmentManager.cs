@@ -16,6 +16,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Windows;
 
 //Manages the assessment collection and its text file
 public class AssessmentManager
@@ -46,6 +47,7 @@ public class AssessmentManager
         {
             // Stores each line read from the text file
             string? line;
+            MessageBox.Show(Path.GetFullPath(filePath));
 
             // Read each line sequentially until end of file reached
             while ((line = reader.ReadLine()) != null)
