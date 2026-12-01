@@ -1,0 +1,130 @@
+﻿<Window x:Class="_30118752_AT2._3_GUI_1.AssessmentCalendarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Assessment Calendar"
+        Height="600"
+        Width="900"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize">
+
+    <Window.Resources>
+        <Style x:Key="RoundedBlueButton" TargetType="Button">
+            <Setter Property="Background" Value="#2457A7"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+
+            <!-- Create rounded corners and button effects -->
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                Background="{TemplateBinding Background}"
+                CornerRadius="10"
+                Padding="8">
+
+                            <ContentPresenter
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"/>
+                        </Border>
+
+                        <!-- Change the colour when the button is used -->
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                        Property="Background"
+                        Value="#3478D4"/>
+                            </Trigger>
+
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                        Property="Background"
+                        Value="#193D75"/>
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder"
+                        Property="Opacity"
+                        Value="0.5"/>
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Calendar Heading and Month Navigation-->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="btnPreviousMonth"
+                    Content="Prev Month"
+                    Width="120"
+                    Height="35"
+                    HorizontalAlignment="Left"
+                    Style="{StaticResource RoundedBlueButton}"
+                    Click="btnPreviousMonth_Click"/>
+
+            <TextBlock x:Name="txtMonthYear"
+                       Grid.Column="1"
+                       Text="Month Year"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Center"/>
+
+            <Button x:Name="btnNextMonth"
+                    Grid.Column="2"
+                    Content="Next Month"
+                    Width="120"
+                    Height="35"
+                    HorizontalAlignment="Right"
+                    Style="{StaticResource RoundedBlueButton}"
+                    Click="btnNextMonth_Click"/>
+        </Grid>
+        
+        <!-- Weekday Headings -->
+        <UniformGrid Grid.Row="1" Columns="7" Margin="0,0,0,5">
+            <TextBlock Text="Monday" FontWeight="Bold" TextAlignment="Center"/>
+            <TextBlock Text="Tuesday" FontWeight="Bold" TextAlignment="Center"/>
+            <TextBlock Text="Wednesday" FontWeight="Bold" TextAlignment="Center"/>
+            <TextBlock Text="Thursday" FontWeight="Bold" TextAlignment="Center"/>
+            <TextBlock Text="Friday" FontWeight="Bold" TextAlignment="Center"/>
+            <TextBlock Text="Saturday" FontWeight="Bold" TextAlignment="Center"/>
+            <TextBlock Text="Sunday" FontWeight="Bold" TextAlignment="Center"/>
+        </UniformGrid>
+        
+        <!-- Calendar Day Grid -->
+        <UniformGrid x:Name="calendarGrid"
+                     Grid.Row="2"
+                     Columns="7"/>
+        
+        <!-- Return to Menu Button -->
+        <Button Grid.Row="3"
+                Content="Return to Menu"
+                Width="140"
+                Height="35"
+                HorizontalAlignment="Center"
+                Margin="0,15,0,0"
+                Style="{StaticResource RoundedBlueButton}"
+                Click="btnReturnToMenu_Click"/>
+
+    </Grid>
+</Window>
